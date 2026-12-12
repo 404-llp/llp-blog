@@ -1,0 +1,25 @@
+backend:
+  name: github
+  repo: 404-llp/llp-blog
+  branch: main
+  base_url: https://llp-blog.cc.cd
+  auth_endpoint: /auth
+
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+site_url: https://llp-blog.cc.cd
+show_preview_links: false
+
+collections:
+  - name: blog
+    label: 博客文章
+    folder: src/content/blog
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: 标题, name: title, widget: string }
+      - { label: 发布日期, name: date, widget: datetime }
+      - { label: 标签, name: tags, widget: list, default: ["随笔"] }
+      - { label: 草稿, name: draft, widget: boolean, default: false }
+      - { label: 正文, name: body, widget: markdown }
