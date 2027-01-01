@@ -1,67 +1,207 @@
-const GH_AUTHORIZE = 'https://github.com/login/oauth/authorize';
-const GH_TOKEN = 'https://github.com/login/oauth/access_token';
+const COOKIE = "__Host-decap_oauth_state";
+const GITHUB_AUTHORIZE = "https://github.com/login/oauth/authorize";
+const GITHUB_TOKEN = "https://github.com/login/oauth/access_token";
 
-async function redirectToGitHub(url, env) {
-  const target = `${GH_AUTHORIZE}?client_id=${env.GITHUB_CLIENT_ID}`
-    + `&redirect_uri=${encodeURIComponent(url.origin + '/auth')}`
-    + `&scope=${encodeURIComponent('repo')}`;
-  return Response.redirect(target, 302);
+const noStore = {
+  "cache-control": "no-store",
+  "x-content-type-options": "nosniff"
+};
+
+function readCookie(request, name) {
+  const prefix = name + "=";
+  return (request.headers.get("Cookie") || "")
+    .split(";")
+    .map(value => value.trim())
+    .find(value => value.startsWith(prefix))
+    ?.slice(prefix.length) || "";
 }
 
-async function exchangeCode(code, url, env) {
-  const res = await fetch(GH_TOKEN, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify({
-      client_id: env.GITHUB_CLIENT_ID,
-      client_secret: env.GITHUB_CLIENT_SECRET,
-      code,
-      redirect_uri: url.origin + '/auth',
-    }),
+function newState() {
+  const bytes = crypto.getRandomValues(new Uint8Array(32));
+  return Array.from(bytes, value => value.toString(16).padStart(2, "0")).join("");
+}
+
+function clearStateCookie() {
+  return COOKIE + "=; Path=/; Max-Age=0; Secure; HttpOnly; SameSite=Lax";
+}
+
+function textResponse(message, status, extraHeaders = {}) {
+  return new Response(message, {
+    status,
+    headers: {
+      ...noStore,
+      "content-type": "text/plain; charset=utf-8",
+      ...extraHeaders
+    }
   });
-  return res.json();
+}
+
+async function startAuthorization(url, env) {
+  if (!env.GITHUB_CLIENT_ID) {
+    return textResponse("GitHub OAuth is not configured: missing GITHUB_CLIENT_ID.", 503);
+  }
+
+  const state = newState();
+  const target = new URL(GITHUB_AUTHORIZE);
+  target.searchParams.set("client_id", env.GITHUB_CLIENT_ID);
+  target.searchParams.set("redirect_uri", url.origin + "/auth");
+  target.searchParams.set("scope", env.GITHUB_SCOPE || "repo");
+  target.searchParams.set("state", state);
+
+  return new Response(null, {
+    status: 302,
+    headers: {
+      ...noStore,
+      location: target.toString(),
+      "set-cookie": COOKIE + "=" + state +
+        "; Path=/; Max-Age=600; Secure; HttpOnly; SameSite=Lax"
+    }
+  });
+}
+
+async function finishAuthorization(request, url, env) {
+  const state = url.searchParams.get("state") || "";
+  const savedState = readCookie(request, COOKIE);
+  const clearCookie = clearStateCookie();
+
+  if (!state || !savedState || state !== savedState) {
+    return textResponse(
+      "OAuth state validation failed. Close this window and start sign-in again.",
+      400,
+      { "set-cookie": clearCookie }
+    );
+  }
+
+  const githubError = url.searchParams.get("error");
+  if (githubError) {
+    return textResponse(
+      "GitHub authorization was cancelled or denied. You can close this window.",
+      400,
+      { "set-cookie": clearCookie }
+    );
+  }
+
+  const code = url.searchParams.get("code");
+  if (!code) {
+    return textResponse(
+      "GitHub did not return an authorization code.",
+      400,
+      { "set-cookie": clearCookie }
+    );
+  }
+
+  if (!env.GITHUB_CLIENT_ID || !env.GITHUB_CLIENT_SECRET) {
+    return textResponse(
+      "GitHub OAuth is not configured. Check the Pages environment variables and secrets.",
+      503,
+      { "set-cookie": clearCookie }
+    );
+  }
+
+  let token;
+  try {
+    const response = await fetch(GITHUB_TOKEN, {
+      method: "POST",
+      headers: {
+        "accept": "application/json",
+        "content-type": "application/json"
+      },
+      body: JSON.stringify({
+        client_id: env.GITHUB_CLIENT_ID,
+        client_secret: env.GITHUB_CLIENT_SECRET,
+        code,
+        redirect_uri: url.origin + "/auth"
+      })
+    });
+
+    const responseText = await response.text();
+    try {
+      token = JSON.parse(responseText);
+    } catch {
+      token = null;
+    }
+
+    if (!response.ok || !token || token.error || !token.access_token) {
+      return textResponse(
+        "GitHub token exchange failed. Check the OAuth App settings and try again.",
+        502,
+        { "set-cookie": clearCookie }
+      );
+    }
+  } catch {
+    return textResponse(
+      "Could not reach GitHub to complete sign-in. Please retry.",
+      502,
+      { "set-cookie": clearCookie }
+    );
+  }
+
+  const targetOrigin = JSON.stringify(url.origin);
+  const payload = JSON.stringify({
+    token: token.access_token,
+    provider: "github"
+  });
+
+  const html = `<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Completing GitHub sign-in</title></head>
+<body>
+<p>正在完成 GitHub 登录…</p>
+<script>
+const targetOrigin = ${targetOrigin};
+const payload = ${payload};
+
+if (!window.opener) {
+  document.body.textContent = "登录窗口已失去连接，请关闭后重试。";
+} else {
+  const receive = event => {
+    if (event.origin !== targetOrigin || event.source !== window.opener) return;
+    window.removeEventListener("message", receive);
+    window.opener.postMessage(
+      "authorization:github:success:" + payload,
+      targetOrigin
+    );
+    window.close();
+  };
+
+  window.addEventListener("message", receive);
+  window.opener.postMessage("authorizing:github", targetOrigin);
+
+  setTimeout(() => {
+    document.body.textContent = "仍在等待编辑器响应。请关闭此窗口并重试。";
+  }, 10000);
+}
+</script>
+</body>
+</html>`;
+
+  return new Response(html, {
+    headers: {
+      ...noStore,
+      "content-type": "text/html; charset=utf-8",
+      "set-cookie": clearCookie,
+      "content-security-policy":
+        "default-src 'none'; script-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'"
+    }
+  });
 }
 
 export async function onRequestGet(context) {
-  const { request, env } = context;
-  const url = new URL(request.url);
-  const code = url.searchParams.get('code');
-  const state = url.searchParams.get('state');
+  try {
+    const { request, env } = context;
+    const url = new URL(request.url);
 
-  // 情况1：没有 code = 用户刚点"Login with GitHub"，先送他去授权
-  if (!code) return redirectToGitHub(url, env);
+    if (url.searchParams.has("code") ||
+        url.searchParams.has("state") ||
+        url.searchParams.has("error")) {
+      return await finishAuthorization(request, url, env);
+    }
 
-  // 环境变量缺失时直接给出明确提示，而不是静默卡死
-  if (!env.GITHUB_CLIENT_ID || !env.GITHUB_CLIENT_SECRET) {
-    return Response.json(
-      { error: 'missing_env', hint: '请在 Cloudflare Pages 的 Environment variables & Secrets 中配置 GITHUB_CLIENT_ID 和 GITHUB_CLIENT_SECRET（Production 环境）' },
-      { status: 500 }
+    return await startAuthorization(url, env);
+  } catch {
+    return textResponse(
+      "The OAuth service encountered an unexpected error. Please retry.",
+      500
     );
   }
-
-  // 情况2：有 code = GitHub 授权回来的回调，当场把 code 换成 token
-  const data = await exchangeCode(code, url, env);
-
-  // GitHub 出错时 HTTP 状态码往往仍是 200，必须检查响应体里的 error 字段
-  if (data.error || !data.access_token) {
-    return Response.json(
-      { error: data.error || 'no_access_token', description: data.error_description || '' },
-      { status: 400 }
-    );
-  }
-
-  // 关键：# 后面直接跟参数，绝不能写成 #/（hash 路由会把 #/ 后内容当路径，导致 SPA 读不到 token）
-  // state 原样带回，供 Decap 校验 nonce，防 CSRF
-  const frag = 'access_token=' + encodeURIComponent(data.access_token)
-    + '&token_type=' + encodeURIComponent(data.token_type || 'bearer')
-    + (state ? '&state=' + encodeURIComponent(state) : '');
-  return new Response(null, {
-    status: 302,
-    headers: { Location: url.origin + '/admin/#' + frag },
-  });
-}
-
-export async function onRequestPost(context) {
-  const url = new URL(context.request.url);
-  return Response.json(await exchangeCode(url.searchParams.get('code'), url, context.env));
 }
