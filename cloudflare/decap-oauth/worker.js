@@ -52,7 +52,7 @@ async function callback(request, env, url) {
   if (!tokenResponse.ok || token.error || !token.access_token) return new Response("GitHub token exchange failed. Check the OAuth App settings.", { status: 502, headers: { ...noStore, "set-cookie": clearCookie } });
 
   const target = JSON.stringify(cmsOrigin);
-  const payload = JSON.stringify(JSON.stringify({ token: token.access_token }));
+  const payload = JSON.stringify({ token: token.access_token, provider: "github" });
   const page = `<!doctype html><html><head><meta charset="utf-8"><title>Completing sign-in</title></head><body><p>正在完成 GitHub 登录…</p><script>
     const target = ${target};
     const payload = ${payload};
