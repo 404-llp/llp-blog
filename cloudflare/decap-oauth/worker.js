@@ -43,13 +43,21 @@ async function callback(request, env, url) {
   const code = url.searchParams.get("code");
   if (!code) return new Response("GitHub did not return an authorization code.", { status: 400, headers: { ...noStore, "set-cookie": clearCookie } });
 
-  const tokenResponse = await fetch("https://github.com/login/oauth/access_token", {
-    method: "POST",
-    headers: { "accept": "application/json", "content-type": "application/json" },
-    body: JSON.stringify({ client_id: env.GITHUB_CLIENT_ID, client_secret: env.GITHUB_CLIENT_SECRET, code, redirect_uri: url.origin + "/callback" })
-  });
-  const token = await tokenResponse.json();
-  if (!tokenResponse.ok || token.error || !token.access_token) return new Response("GitHub token exchange failed. Check the OAuth App settings.", { status: 502, headers: { ...noStore, "set-cookie": clearCookie } });
+  let token;
+  try {
+    const tokenResponse = await fetch("https://github.com/login/oauth/access_token", {
+      method: "POST",
+      headers: { "accept": "application/json", "content-type": "application/json" },
+      body: JSON.stringify({ client_id: env.GITHUB_CLIENT_ID, client_secret: env.GITHUB_CLIENT_SECRET, code, redirect_uri: url.origin + "/callback" })
+    });
+    const responseText = await tokenResponse.text();
+    try { token = JSON.parse(responseText); } catch { token = null; }
+    if (!tokenResponse.ok || !token || token.error || !token.access_token) {
+      return new Response("GitHub token exchange failed. Check the OAuth App settings and try again.", { status: 502, headers: { ...noStore, "set-cookie": clearCookie } });
+    }
+  } catch {
+    return new Response("Could not reach GitHub to complete sign-in. Please close this window and retry.", { status: 502, headers: { ...noStore, "set-cookie": clearCookie } });
+  }
 
   const target = JSON.stringify(cmsOrigin);
   const payload = JSON.stringify({ token: token.access_token, provider: "github" });
@@ -77,10 +85,14 @@ async function callback(request, env, url) {
 
 export default {
   async fetch(request, env) {
-    const url = new URL(request.url);
-    if (request.method !== "GET") return new Response("Method not allowed", { status: 405, headers: { allow: "GET" } });
-    if (url.pathname === "/auth") return auth(request, env, url);
-    if (url.pathname === "/callback") return callback(request, env, url);
-    return new Response("Decap OAuth proxy is running.", { headers: noStore });
+    try {
+      const url = new URL(request.url);
+      if (request.method !== "GET") return new Response("Method not allowed", { status: 405, headers: { ...noStore, allow: "GET" } });
+      if (url.pathname === "/auth") return await auth(request, env, url);
+      if (url.pathname === "/callback") return await callback(request, env, url);
+      return new Response("Decap OAuth proxy is running.", { headers: noStore });
+    } catch {
+      return new Response("The OAuth service encountered an unexpected error. Please retry.", { status: 500, headers: noStore });
+    }
   }
 };
