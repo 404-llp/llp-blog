@@ -2,7 +2,7 @@ backend:
   name: github
   repo: 404-llp/llp-blog
   branch: main
-  base_url: https://替换为你的OAuth-Worker地址
+  base_url: https://feat-mobile-decap-cms.llp-blog.pages.dev
   auth_endpoint: /auth
 
 site_url: https://llp-blog.cc.cd
