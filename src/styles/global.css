@@ -1403,3 +1403,50 @@ body {
 @media(max-width:860px){.mizuki-banner{height:max(62vh,26rem);min-height:26rem;margin-top:-1.75rem;margin-right:calc(var(--gutter)*-1);margin-left:calc(var(--gutter)*-1);width:calc(100% + var(--gutter)*2)}.mizuki-banner__waves{height:10vh;min-height:4.375rem;max-height:6.25rem}.mizuki-banner__credit{bottom:4.5rem}}
 @media(max-width:480px){.mizuki-banner{height:max(70vh,28rem);min-height:28rem}.mizuki-banner__waves{height:8vh;min-height:3.75rem;max-height:5rem}.mizuki-banner__credit{bottom:4rem;right:.75rem}}
 @media(prefers-reduced-motion:reduce){.mizuki-banner__slide,.mizuki-banner__slide img,.mizuki-banner__parallax use{animation:none!important;transition:none!important}}
+
+
+/* Full-bleed Mizuki-style home banner and centered title */
+.mizuki-banner {
+  width: 100vw;
+  margin-left: calc(-1 * (var(--rail-w) + var(--gutter) + max(0px, (100vw - var(--wrap)) / 2)));
+  margin-right: 0;
+}
+
+.mizuki-banner__text {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+  pointer-events: none;
+}
+
+.mizuki-banner__text h1 {
+  margin: 0;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: clamp(3.25rem, 8vw, 7rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: 0.015em;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7), 0 8px 28px rgba(0, 0, 0, 0.35);
+}
+
+@media (max-width: 860px) {
+  .mizuki-banner {
+    margin-left: calc(-1 * var(--gutter));
+    margin-right: 0;
+    width: 100vw;
+  }
+
+  .mizuki-banner__text {
+    padding: 1.5rem;
+  }
+
+  .mizuki-banner__text h1 {
+    font-size: clamp(2.75rem, 11vw, 5rem);
+  }
+}
