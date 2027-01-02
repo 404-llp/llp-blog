@@ -17,6 +17,8 @@ const words = all.reduce((sum, p) => sum + (p.body?.replace(/\s/g, '').length ??
 ---
 
 <BaseLayout>
+  <HomeBanner />
+
   <header class="masthead">
     <span class="marker-bar" aria-hidden="true"></span>
     <div class="masthead__meta">
@@ -37,8 +39,6 @@ const words = all.reduce((sum, p) => sum + (p.body?.replace(/\s/g, '').length ??
       <a class="btn btn--ghost" href="/rss.xml">RSS</a>
     </div>
   </header>
-
-  <HomeBanner />
 
   <hr class="masthead__rule" />
 
