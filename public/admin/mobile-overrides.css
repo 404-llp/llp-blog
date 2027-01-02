@@ -1,0 +1,77 @@
+/* Mobile-only layout fixes for Decap CMS. Desktop styles remain unchanged. */
+@media (max-width: 799px) {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html, body, #nc-root {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  #nc-root,
+  #nc-root > div {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  #nc-root [class*="CollectionContainer"],
+  #nc-root [class*="CollectionMain"],
+  #nc-root [class*="ControlPaneContainer"],
+  #nc-root [class*="PreviewPaneContainer"],
+  #nc-root [class*="EditorContainer"],
+  #nc-root [class*="EntryEditor"],
+  #nc-root [class*="Main"] {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  #nc-root [class*="SidebarContainer"] {
+    position: static;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  #nc-root [class*="CollectionMain"] {
+    margin-left: 0;
+    padding-left: 0;
+  }
+
+  #nc-root [class*="ControlPaneContainer"],
+  #nc-root [class*="PreviewPaneContainer"] {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  #nc-root [class*="ToolbarContainer"],
+  #nc-root [class*="EditorControlBar"] {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+
+  #nc-root input,
+  #nc-root textarea,
+  #nc-root select,
+  #nc-root button {
+    max-width: 100%;
+  }
+
+  #nc-root img,
+  #nc-root video,
+  #nc-root iframe {
+    max-width: 100%;
+  }
+
+  #nc-root [class*="StyledModal"],
+  #nc-root [class*="Modal"] {
+    width: calc(100vw - 24px);
+    max-width: calc(100vw - 24px);
+    min-width: 0;
+  }
+}
