@@ -1,2 +1,11 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>博客管理 · 拾光集</title><link rel="icon" href="/favicon.svg"></head><body><main style="padding:24px;font-family:system-ui">正在加载博客编辑器…</main><script src="https://cdn.jsdelivr.net/npm/decap-cms@3.8.3/dist/decap-cms.js"></script></body></html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>博客管理 · 拾光集</title><link rel="icon" href="/favicon.svg"></head><body><main style="padding:24px;font-family:system-ui">正在加载博客编辑器…</main><script>
+// Temporary, non-sensitive diagnostic: confirm whether the OAuth popup's
+// success message reaches this page without exposing the access token.
+window.addEventListener("message", event => {
+  if (typeof event.data === "string" && event.data.startsWith("authorization:github:success:")) {
+    const main = document.querySelector("main");
+    if (main) main.textContent = "已收到 GitHub 登录结果，正在交给编辑器处理…";
+  }
+}, true);
+</script><script src="https://cdn.jsdelivr.net/npm/decap-cms@3.8.3/dist/decap-cms.js"></script></body></html>
