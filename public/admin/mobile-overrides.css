@@ -56,11 +56,53 @@
     -webkit-overflow-scrolling: touch;
   }
 
+  /* Entry editor action bar: keep title/status and save/publish controls
+     from being squeezed into one narrow row on phones. */
   #nc-root [class*="EditorControlBar"] {
-    display: flex;
-    flex-wrap: wrap;
-    min-width: 0;
-    max-width: 100%;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    flex-wrap: nowrap !important;
+    gap: 8px;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+  }
+
+  #nc-root [class*="EditorControlBar"] [class*="ToolbarContainer"] {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 6px;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+  }
+
+  #nc-root [class*="EditorControlBar"] [class*="ToolbarSubSection"] {
+    display: flex !important;
+    flex: 0 1 auto !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 6px;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+  }
+
+  #nc-root [class*="EditorControlBar"] button,
+  #nc-root [class*="EditorControlBar"] [role="button"] {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: max-content !important;
+    max-width: 100% !important;
+    white-space: nowrap !important;
   }
 
   #nc-root [class*="ToolbarSubSectionFirst"] {
