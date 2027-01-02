@@ -1,18 +1,19 @@
 ---
 const { stats } = Astro.props;
 const [statsSummary, statsUpdated] = stats.split(' · 更新于 ');
-const desktopImages = [1, 2, 3, 4].map((n) => `https://mizuki.mysqil.com/assets/desktop-banner/${n}.webp`);
-const mobileImages = [1, 2, 3, 4].map((n) => `https://mizuki.mysqil.com/assets/mobile-banner/${n}.webp`);
+const bannerImages = [
+  '/images/banner/spring.webp',
+  '/images/banner/summer.webp',
+  '/images/banner/autumn.webp',
+  '/images/banner/winter.webp',
+];
 ---
 
 <section class="mizuki-banner" aria-label="首页横幅">
   <div class="mizuki-banner__slides">
-    {desktopImages.map((src, index) => (
+    {bannerImages.map((src, index) => (
       <div class:list={['mizuki-banner__slide', { 'is-active': index === 0 }]} aria-hidden={index !== 0}>
-        <picture>
-          <source media="(max-width: 767px)" srcset={mobileImages[index]} />
-          <img src={src} alt={`Mizuki 首页横幅 ${index + 1}`} loading={index === 0 ? 'eager' : 'lazy'} />
-        </picture>
+        <img src={src} alt={['春日樱花', '夏日海边', '秋日红叶', '冬日雪景'][index]} loading={index === 0 ? 'eager' : 'lazy'} />
       </div>
     ))}
   </div>
