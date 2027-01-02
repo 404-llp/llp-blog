@@ -238,6 +238,7 @@ async function selectPost(file) {
   $('#currentFile').textContent = data.file;
   $('#fTitle').value = data.meta.title || '';
   $('#fDesc').value = data.meta.description || '';
+  $('#fImage').value = data.meta.image || '';
   $('#fTags').value = (data.meta.tags || []).join(', ');
   $('#fDate').value = data.meta.date || '';
   $('#fDraft').checked = !!data.meta.draft;
@@ -251,6 +252,7 @@ function collectMeta() {
   return {
     title: $('#fTitle').value.trim(),
     description: $('#fDesc').value.trim(),
+    image: $('#fImage').value.trim(),
     date: $('#fDate').value || new Date().toISOString().slice(0, 10),
     tags: $('#fTags')
       .value.split(/[,，]/)
@@ -375,7 +377,7 @@ function bind() {
     $('#words').textContent = `${words} 字`;
   });
 
-  for (const id of ['fTitle', 'fDesc', 'fTags', 'fDate', 'fDraft']) {
+  for (const id of ['fTitle', 'fDesc', 'fImage', 'fTags', 'fDate', 'fDraft']) {
     $(`#${id}`).addEventListener('input', () => {
       setDirty(true);
       schedulePreview();
