@@ -154,7 +154,7 @@ async function finishAuthorization(request, url, env) {
 <p>正在完成 GitHub 登录…</p>
 <script>
 const targetOrigin = ${targetOrigin};
-const payload = ${payload};
+const payload = ${JSON.stringify(payload)};
 
 if (!window.opener) {
   document.body.textContent = "登录窗口已失去连接，请关闭后重试。";
