@@ -13,7 +13,7 @@ media_folder: public/uploads
 public_folder: /uploads
 publish_mode: simple
 locale: zh_Hans
-show_preview_links: true
+show_preview_links: false
 
 collections:
   - name: blog
