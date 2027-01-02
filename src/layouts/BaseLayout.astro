@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import MusicPlayer from '../components/MusicPlayer.astro';
 import { SITE, NAV, SOCIAL } from '../config';
 
 interface Props {
@@ -77,6 +78,8 @@ const since = SITE.since && SITE.since < year ? `${SITE.since}–${year}` : `${y
       </nav>
     </header>
 
+    <div class="mobile-player-wrap"><MusicPlayer compact /></div>
+
     <div class="shell">
       <aside class="rail">
         <a class="rail__mark" href="/">
@@ -98,6 +101,8 @@ const since = SITE.since && SITE.since < year ? `${SITE.since}–${year}` : `${y
             ))
           }
         </nav>
+
+        <MusicPlayer />
 
         <div class="rail__foot">
           <div class="rail__social">
