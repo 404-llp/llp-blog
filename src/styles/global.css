@@ -1455,7 +1455,7 @@ body {
   margin: 0;
   color: #fff;
   font-family: var(--font-display);
-  font-size: clamp(3rem, 11vw, 6.5rem);
+  font-size: clamp(2rem, 5vw, 3.5rem);
   font-weight: 400;
   line-height: 0.96;
   letter-spacing: -0.01em;
@@ -1486,7 +1486,7 @@ body {
   }
 
   .mizuki-banner__text h1 {
-    font-size: clamp(3rem, 11vw, 6.5rem);
+    font-size: clamp(2rem, 8vw, 3.5rem);
   }
 
   .mizuki-banner__meta {
