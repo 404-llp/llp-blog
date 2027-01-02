@@ -1,4 +1,4 @@
-/* Mobile-only layout fixes for Decap CMS. Desktop styles remain unchanged. */
+/* Mobile layout fixes for Decap CMS 3.13+. The app header uses its native responsive layout. */
 @media (max-width: 799px) {
   *, *::before, *::after {
     box-sizing: border-box;
@@ -21,8 +21,6 @@
     max-width: 100%;
   }
 
-  /* Main header and page containers */
-  #nc-root [class*="AppHeaderContent"],
   #nc-root [class*="AppMainContainer"],
   #nc-root [class*="CollectionContainer"],
   #nc-root [class*="CollectionMain"],
@@ -38,23 +36,6 @@
     margin-right: 0 !important;
   }
 
-  #nc-root [class*="AppHeaderContent"] {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 6px;
-  }
-
-  #nc-root [class*="AppHeaderButton"],
-  #nc-root [class*="AppHeaderQuickNewButton"],
-  #nc-root [class*="CollectionTopNewButton"] {
-    min-width: 0;
-    max-width: 100%;
-    padding-left: 8px;
-    padding-right: 8px;
-    white-space: normal;
-  }
-
   #nc-root [class*="SidebarContainer"] {
     position: static !important;
     width: 100% !important;
@@ -66,7 +47,6 @@
     margin-top: 12px;
   }
 
-  /* Keep long toolbars usable: scroll inside the toolbar, not the whole page. */
   #nc-root [class*="ToolbarContainer"],
   #nc-root [class*="EditorContainer"],
   #nc-root [class*="LibraryTop"] {
@@ -143,120 +123,5 @@
     left: 12px;
     right: 12px;
     margin: auto;
-  }
-}
-
-
-/* Keep the Quick New action and GitHub account avatar inside the mobile header. */
-@media (max-width: 799px) {
-  #nc-root [class*="AppHeaderContent"] {
-    width: 100% !important;
-    max-width: 100vw !important;
-    min-width: 0 !important;
-    padding-left: 10px;
-    padding-right: 10px;
-    align-items: center;
-  }
-
-  #nc-root [class*="AppHeaderContent"] > * {
-    min-width: 0 !important;
-    max-width: 100%;
-    flex-shrink: 1;
-  }
-
-  #nc-root [class*="AppHeaderQuickNewButton"],
-  #nc-root [class*="QuickNewButton"] {
-    flex: 0 1 auto !important;
-    width: auto !important;
-    min-width: 0 !important;
-    max-width: calc(100vw - 92px) !important;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap !important;
-  }
-
-  #nc-root [class*="AppHeaderContent"] [class*="UserInfo"],
-  #nc-root [class*="AppHeaderContent"] [class*="Avatar"],
-  #nc-root [class*="AppHeaderContent"] [class*="User"] {
-    flex: 0 0 auto !important;
-    min-width: 0 !important;
-    max-width: 44px !important;
-  }
-
-  #nc-root [class*="AppHeaderContent"] img {
-    display: block;
-    width: 32px !important;
-    height: 32px !important;
-    max-width: 32px !important;
-    object-fit: cover;
-    border-radius: 50%;
-  }
-}
-
-
-/* Mobile header: use separate, spacious rows instead of squeezing controls together. */
-@media (max-width: 799px) {
-  #nc-root [class*="AppHeaderContent"] {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: stretch !important;
-    justify-content: flex-start !important;
-    gap: 12px !important;
-    width: 100% !important;
-    max-width: 100vw !important;
-    min-width: 0 !important;
-    padding: 12px 14px !important;
-  }
-
-  #nc-root [class*="AppHeaderContent"] > * {
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-    flex: 0 0 auto !important;
-    margin: 0 !important;
-  }
-
-  #nc-root [class*="AppHeaderQuickNewButton"],
-  #nc-root [class*="QuickNewButton"] {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    min-height: 44px !important;
-    padding: 10px 14px !important;
-    white-space: normal !important;
-    overflow: visible !important;
-    text-overflow: clip !important;
-    line-height: 1.35 !important;
-  }
-
-  #nc-root [class*="AppHeaderContent"] [class*="UserInfo"],
-  #nc-root [class*="AppHeaderContent"] [class*="Avatar"],
-  #nc-root [class*="AppHeaderContent"] [class*="User"] {
-    align-self: flex-end !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: flex-end !important;
-    width: auto !important;
-    max-width: 100% !important;
-    min-width: 40px !important;
-    flex: 0 0 auto !important;
-  }
-
-  #nc-root [class*="AppHeaderContent"] img {
-    width: 40px !important;
-    height: 40px !important;
-    max-width: 40px !important;
-    flex: 0 0 40px !important;
-    object-fit: cover !important;
-    border-radius: 50% !important;
-  }
-
-  #nc-root [class*="AppHeaderButton"] {
-    min-height: 40px !important;
-    padding: 8px 12px !important;
-    white-space: normal !important;
-    line-height: 1.35 !important;
   }
 }
