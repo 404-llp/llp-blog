@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import MusicPlayer from '../components/MusicPlayer.astro';
 import { SITE, NAV, SOCIAL } from '../config';
 
 interface Props {
@@ -182,5 +183,7 @@ const since = SITE.since && SITE.since < year ? `${SITE.since}–${year}` : `${y
         });
       })();
     </script>
+
+    <div class="music-player-float"><MusicPlayer /></div>
   </body>
 </html>
