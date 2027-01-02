@@ -5,7 +5,16 @@ interface Props {
 const { compact = false } = Astro.props;
 ---
 
-<section class:list={['music-player', compact && 'music-player--compact']} data-music-player aria-label="Music player">
+<div class="music-player-widget" data-music-widget data-expanded="false">
+  <button class="music-player-collapsed" type="button" data-player-expand aria-label="展开音乐播放器" title="展开音乐播放器">
+    <span class="music-player-collapsed__icon" aria-hidden="true">♫</span>
+    <span class="music-player-collapsed__waves" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </button>
+  <section class:list={['music-player', compact && 'music-player--compact']} data-music-player aria-label="Music player">
+    <div class="music-player__topline">
+      <span class="music-player__eyebrow">MUSIC PLAYER</span>
+      <button class="music-player__collapse" type="button" data-player-collapse aria-label="收起播放器" title="收起播放器">⌄</button>
+    </div>
   <div class="music-player__heading">
     <span class="music-player__eyebrow">NOW PLAYING</span>
     <span class="music-player__source">LOCAL + NETEASE</span>
@@ -47,7 +56,8 @@ const { compact = false } = Astro.props;
     <p>歌单暂未配置，稍后接入 Nanatsukaze 歌曲。</p>
   </div>
   <audio data-player-audio preload="none"></audio>
-</section>
+  </section>
+</div>
 
 <script>
   const formatTime = (seconds) => {
@@ -56,6 +66,17 @@ const { compact = false } = Astro.props;
     const secs = Math.floor(seconds % 60).toString().padStart(2, '0');
     return `${mins}:${secs}`;
   };
+
+  document.querySelectorAll('[data-music-widget]').forEach((widget) => {
+    const expandButton = widget.querySelector('[data-player-expand]') as HTMLButtonElement | null;
+    const collapseButton = widget.querySelector('[data-player-collapse]') as HTMLButtonElement | null;
+    const setExpanded = (expanded: boolean) => {
+      widget.setAttribute('data-expanded', String(expanded));
+      expandButton?.setAttribute('aria-expanded', String(expanded));
+    };
+    expandButton?.addEventListener('click', () => setExpanded(true));
+    collapseButton?.addEventListener('click', () => setExpanded(false));
+  });
 
   document.querySelectorAll('[data-music-player]').forEach((player) => {
     const audio = player.querySelector('[data-player-audio]') as HTMLAudioElement | null;
