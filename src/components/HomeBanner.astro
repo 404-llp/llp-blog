@@ -1,18 +1,17 @@
 ---
 const { stats } = Astro.props;
-const images = [
-  'https://mizuki.mysqil.com/_astro/1.Dx4M_8s7_1mwqTu.webp',
-  'https://mizuki.mysqil.com/_astro/2.D4iQai6k_Z1YLOLD.webp',
-  'https://mizuki.mysqil.com/_astro/3.CDMGxzMp_1dtFLj.webp',
-  'https://mizuki.mysqil.com/_astro/4.CiXs-4CC_Z2Se7C.webp',
-];
+const desktopImages = [1, 2, 3, 4].map((n) => `https://mizuki.mysqil.com/assets/desktop-banner/${n}.webp`);
+const mobileImages = [1, 2, 3, 4].map((n) => `https://mizuki.mysqil.com/assets/mobile-banner/${n}.webp`);
 ---
 
 <section class="mizuki-banner" aria-label="首页横幅">
   <div class="mizuki-banner__slides">
-    {images.map((src, index) => (
+    {desktopImages.map((src, index) => (
       <div class:list={['mizuki-banner__slide', { 'is-active': index === 0 }]} aria-hidden={index !== 0}>
-        <img src={src} alt={`Mizuki 横幅插画 ${index + 1}`} loading={index === 0 ? 'eager' : 'lazy'} />
+        <picture>
+          <source media="(max-width: 767px)" srcset={mobileImages[index]} />
+          <img src={src} alt={`Mizuki 首页横幅 ${index + 1}`} loading={index === 0 ? 'eager' : 'lazy'} />
+        </picture>
       </div>
     ))}
   </div>
@@ -20,8 +19,8 @@ const images = [
   <div class="mizuki-banner__text">
     <div class="mizuki-banner__content">
       <p class="mizuki-banner__meta">{stats}</p>
-      <h1>写写写</h1>
       <p class="mizuki-banner__tagline">慢慢写，<em>慢慢读。</em></p>
+      <h1>写写写</h1>
     </div>
   </div>
 
