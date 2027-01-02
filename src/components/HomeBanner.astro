@@ -45,7 +45,6 @@ const images = [
     if (slides.length < 2) return;
     let current = 0;
     let timer;
-    let paused = false;
     let startX = 0;
     const show = (next) => {
       slides[current].classList.remove('is-active');
@@ -57,12 +56,10 @@ const images = [
     const stop = () => { if (timer) window.clearInterval(timer); timer = undefined; };
     const start = () => {
       stop();
-      if (!paused && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (!document.hidden && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         timer = window.setInterval(() => show(current + 1), 6000);
       }
     };
-    banner.addEventListener('mouseenter', () => { paused = true; stop(); });
-    banner.addEventListener('mouseleave', () => { paused = false; start(); });
     banner.addEventListener('touchstart', (event) => { startX = event.touches[0].clientX; stop(); }, { passive: true });
     banner.addEventListener('touchend', (event) => {
       const delta = startX - event.changedTouches[0].clientX;
