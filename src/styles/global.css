@@ -1502,6 +1502,11 @@ body {
   .mizuki-banner__tagline {
     font-size: clamp(3rem, 11vw, 6.5rem);
   }
+
+  .mizuki-banner__tagline span,
+  .mizuki-banner__tagline em {
+    display: block;
+  }
 }
 
 
