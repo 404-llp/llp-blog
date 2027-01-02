@@ -30,6 +30,7 @@ collections:
     fields:
       - { label: 标题, name: title, widget: string }
       - { label: 摘要, name: description, widget: text, required: false }
+      - { label: 封面图片, name: image, widget: image, required: false }
       - label: 发布日期
         name: date
         widget: datetime
