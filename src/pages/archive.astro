@@ -1,70 +1,77 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PostEntry from '../components/PostEntry.astro';
-import { excerpt } from '../utils/format';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
 );
 
-const tagCount = posts.reduce<Record<string, number>>((acc, p) => {
-  for (const t of p.data.tags) acc[t] = (acc[t] ?? 0) + 1;
+const tagCount = posts.reduce<Record<string, number>>((acc, post) => {
+  for (const tag of post.data.tags) acc[tag] = (acc[tag] ?? 0) + 1;
   return acc;
 }, {});
 const tags = Object.entries(tagCount).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 
-const years = [...new Set(posts.map((p) => p.data.date.getFullYear()))].sort((a, b) => b - a);
+const years = [...new Set(posts.map((post) => post.data.date.getFullYear()))].sort((a, b) => b - a);
+const groups = years.map((year) => ({
+  year,
+  posts: posts.filter((post) => post.data.date.getFullYear() === year),
+}));
 ---
 
-<BaseLayout
-  title="归档"
-  description={`全部 ${posts.length} 篇文章，按时间倒序排列。`}
->
-  <span class="marker-bar" aria-hidden="true"></span>
-  <p class="mono">Archive</p>
-  <h1 class="page-title">归档</h1>
-  <p class="lede" style="margin-top:1.25rem">
-    一共写了 {posts.length} 篇。点下面的标签可以筛选，也可以直接用浏览器的 Ctrl/Cmd + F 找关键词。
-  </p>
+<BaseLayout title="归档" description={`全部 ${posts.length} 篇文章，按时间线排列。`}>
+  <div class="archive-page">
+    <span class="marker-bar" aria-hidden="true"></span>
+    <p class="mono">Archive</p>
+    <h1 class="page-title">归档</h1>
+    <p class="lede archive-intro">记录每一次写作。这里收录了目前公开的 {posts.length} 篇文章。</p>
 
-  <div class="filters" role="group" aria-label="按标签筛选">
-    <button type="button" data-filter="" aria-pressed="true">全部 {posts.length}</button>
-    {tags.map(([tag, n]) => (
-      <button type="button" data-filter={tag.toLowerCase()} aria-pressed="false">
-        #{tag} {n}
-      </button>
-    ))}
-  </div>
+    <div class="archive-filters" role="group" aria-label="按标签筛选">
+      <button type="button" data-filter="" aria-pressed="true">全部 <span>{posts.length}</span></button>
+      {tags.map(([tag, count]) => (
+        <button type="button" data-filter={tag.toLowerCase()} aria-pressed="false">
+          #{tag} <span>{count}</span>
+        </button>
+      ))}
+    </div>
 
-  <div data-archive>
-    {
-      years.map((year) => (
-        <section data-year-group>
-          <p class="year">{year}</p>
-          <ul class="entries">
-            {posts
-              .map((post, i) => ({ post, i }))
-              .filter(({ post }) => post.data.date.getFullYear() === year)
-              .map(({ post, i }) => (
-                <PostEntry
-                  post={post}
-                  index={i}
-                  desc={post.data.description || excerpt(post.body ?? '')}
-                />
-              ))}
-          </ul>
+    <div class="archive-timeline" data-archive>
+      {groups.map(({ year, posts: yearPosts }) => (
+        <section class="archive-year" data-year-group>
+          <header class="archive-year__head">
+            <h2>{year}</h2>
+            <span class="archive-year__node" aria-hidden="true"></span>
+            <p>{yearPosts.length} 篇文章</p>
+          </header>
+          <div class="archive-year__entries">
+            {yearPosts.map((post) => (
+              <a
+                class="archive-entry"
+                href={`/blog/${post.id}`}
+                data-tags={post.data.tags.join(' ').toLowerCase()}
+                aria-label={post.data.title}
+              >
+                <time datetime={post.data.date.toISOString()}>
+                  {String(post.data.date.getMonth() + 1).padStart(2, '0')}-{String(post.data.date.getDate()).padStart(2, '0')}
+                </time>
+                <span class="archive-entry__track" aria-hidden="true"><i></i></span>
+                <span class="archive-entry__title">{post.data.title}</span>
+                <span class="archive-entry__tags">
+                  {post.data.tags.map((tag) => <span>#{tag}</span>)}
+                </span>
+              </a>
+            ))}
+          </div>
         </section>
-      ))
-    }
+      ))}
+    </div>
+    <p class="archive-empty" data-empty hidden>这个标签下还没有文章，换一个试试。</p>
   </div>
-
-  <p class="empty" data-empty hidden>这个标签下还没有文章，换一个试试。</p>
 </BaseLayout>
 
 <script>
   const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter]'));
-  const entries = Array.from(document.querySelectorAll<HTMLElement>('.entry'));
+  const entries = Array.from(document.querySelectorAll<HTMLElement>('.archive-entry'));
   const groups = Array.from(document.querySelectorAll<HTMLElement>('[data-year-group]'));
   const empty = document.querySelector<HTMLElement>('[data-empty]');
 
@@ -72,21 +79,105 @@ const years = [...new Set(posts.map((p) => p.data.date.getFullYear()))].sort((a,
     let shown = 0;
     for (const entry of entries) {
       const tags = entry.dataset.tags ?? '';
-      const hit = !filter || tags.split(' ').includes(filter);
-      entry.hidden = !hit;
-      if (hit) shown++;
+      const visible = !filter || tags.split(' ').includes(filter);
+      entry.hidden = !visible;
+      if (visible) shown++;
     }
     for (const group of groups) {
-      const visible = group.querySelectorAll('.entry:not([hidden])').length;
-      group.hidden = visible === 0;
-      group.style.display = visible === 0 ? 'none' : '';
+      const visible = group.querySelectorAll('.archive-entry:not([hidden])').length > 0;
+      group.hidden = !visible;
     }
     if (empty) empty.hidden = shown !== 0;
-    for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.filter === filter));
+    for (const button of buttons) {
+      button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
+    }
   }
 
-  buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.filter ?? '')));
-
+  buttons.forEach((button) => button.addEventListener('click', () => apply(button.dataset.filter ?? '')));
   const hash = decodeURIComponent(location.hash.slice(1)).toLowerCase();
-  if (hash && buttons.some((b) => b.dataset.filter === hash)) apply(hash);
+  if (hash && buttons.some((button) => button.dataset.filter === hash)) apply(hash);
 </script>
+
+<style>
+  .archive-page { width: 100%; }
+  .archive-intro { margin-top: 1.25rem; }
+  .archive-filters {
+    display: flex; flex-wrap: wrap; gap: .5rem;
+    margin: 2rem 0 2.25rem;
+  }
+  .archive-filters button {
+    display: inline-flex; align-items: center; gap: .45rem;
+    padding: .38rem .75rem; border: 1px solid var(--rule);
+    border-radius: 999px; color: var(--muted); font-size: .8rem;
+    transition: color .2s, border-color .2s, background .2s;
+  }
+  .archive-filters button span { font-family: var(--font-mono); font-size: .68rem; opacity: .7; }
+  .archive-filters button:hover,
+  .archive-filters button[aria-pressed='true'] {
+    color: var(--ink); border-color: var(--pine); background: var(--pine-wash);
+  }
+  .archive-year { margin: 0 0 1.65rem; }
+  .archive-year__head {
+    display: grid; grid-template-columns: 15% 15% minmax(0, 1fr);
+    align-items: center; min-height: 3.75rem;
+  }
+  .archive-year__head h2 {
+    text-align: right; font-family: var(--font-body); font-size: 1.55rem;
+    font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums;
+  }
+  .archive-year__node {
+    justify-self: center; width: .78rem; height: .78rem;
+    border: 2px solid var(--pine); border-radius: 50%;
+    background: var(--paper); z-index: 1;
+  }
+  .archive-year__head p { margin: 0; color: var(--muted); font-size: .82rem; }
+  .archive-year__entries { position: relative; }
+  .archive-entry {
+    display: grid; grid-template-columns: 15% 15% minmax(0, 1fr) 15%;
+    align-items: center; min-height: 2.65rem; border-radius: .6rem;
+    transition: background .2s, color .2s;
+  }
+  .archive-entry:hover { background: var(--pine-wash); }
+  .archive-entry time {
+    text-align: right; color: var(--muted); font-family: var(--font-mono);
+    font-size: .75rem; font-variant-numeric: tabular-nums;
+  }
+  .archive-entry__track {
+    position: relative; display: flex; align-items: center; justify-content: center;
+    align-self: stretch;
+  }
+  .archive-entry__track::before {
+    content: ''; position: absolute; top: 0; bottom: 0; left: 50%;
+    width: 1px; background: var(--rule); transform: translateX(-50%);
+  }
+  .archive-entry:first-child .archive-entry__track::before { top: 50%; }
+  .archive-entry:last-child .archive-entry__track::before { bottom: 50%; }
+  .archive-entry__track i {
+    position: relative; z-index: 1; width: .34rem; height: .34rem;
+    border-radius: 50%; background: var(--muted); outline: 4px solid var(--paper);
+    transition: transform .2s, background .2s;
+  }
+  .archive-entry:hover .archive-entry__track i {
+    transform: scale(1.6); background: var(--pine);
+  }
+  .archive-entry__title {
+    min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    padding: 0 .75rem 0 0; color: var(--ink-soft); font-size: .92rem;
+    font-weight: 600; transition: color .2s, transform .2s;
+  }
+  .archive-entry:hover .archive-entry__title { color: var(--pine); transform: translateX(.2rem); }
+  .archive-entry__tags {
+    display: flex; min-width: 0; gap: .35rem; overflow: hidden;
+    color: var(--muted); font-size: .68rem; white-space: nowrap;
+  }
+  .archive-entry__tags span { overflow: hidden; text-overflow: ellipsis; }
+  .archive-empty { margin-top: 2rem; color: var(--muted); text-align: center; }
+  .archive-entry[hidden], .archive-year[hidden], .archive-empty[hidden] { display: none; }
+  @media (max-width: 860px) {
+    .archive-filters { margin: 1.5rem 0 1.75rem; gap: .4rem; }
+    .archive-year__head { grid-template-columns: 18% 14% minmax(0, 1fr); }
+    .archive-entry { grid-template-columns: 18% 14% minmax(0, 1fr); min-height: 2.8rem; }
+    .archive-entry__tags { display: none; }
+    .archive-entry__title { font-size: .86rem; }
+  }
+</style>
