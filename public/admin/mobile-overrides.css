@@ -346,4 +346,41 @@
     height: 40px !important;
     margin: 0 !important;
   }
+
+  /* Fallback: anchor the real preview-toggle group to the viewport.
+     This avoids relying on Decap's generated class names. */
+  #nc-root div:has(> button[title="打开/关闭预览"]) {
+    position: fixed !important;
+    top: 76px !important;
+    right: 8px !important;
+    left: auto !important;
+    bottom: auto !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    width: max-content !important;
+    max-width: calc(100vw - 16px) !important;
+    height: auto !important;
+    padding: 6px !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    z-index: 99999 !important;
+  }
+
+  #nc-root div:has(> button[title="打开/关闭预览"]) > button {
+    position: relative !important;
+    display: inline-flex !important;
+    flex: 0 0 40px !important;
+    width: 40px !important;
+    min-width: 40px !important;
+    max-width: 40px !important;
+    height: 40px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
 }
