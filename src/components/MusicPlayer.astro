@@ -58,18 +58,18 @@ const { compact = false } = Astro.props;
   };
 
   document.querySelectorAll('[data-music-player]').forEach((player) => {
-    const audio = player.querySelector('[data-player-audio]');
-    const listButton = player.querySelector('[data-player-list]');
-    const list = player.querySelector('[data-player-playlist]');
+    const audio = player.querySelector('[data-player-audio]') as HTMLAudioElement | null;
+    const listButton = player.querySelector('[data-player-list]') as HTMLButtonElement | null;
+    const list = player.querySelector('[data-player-playlist]') as HTMLElement | null;
     listButton?.addEventListener('click', () => {
       const open = list.hidden;
       list.hidden = !open;
       listButton.setAttribute('aria-expanded', String(open));
     });
     audio?.addEventListener('timeupdate', () => {
-      const progress = player.querySelector('[data-player-progress]');
-      const current = player.querySelector('[data-player-current]');
-      const duration = player.querySelector('[data-player-duration]');
+      const progress = player.querySelector('[data-player-progress]') as HTMLInputElement | null;
+      const current = player.querySelector('[data-player-current]') as HTMLElement | null;
+      const duration = player.querySelector('[data-player-duration]') as HTMLElement | null;
       if (progress && audio.duration) progress.value = String((audio.currentTime / audio.duration) * 100);
       if (current) current.textContent = formatTime(audio.currentTime);
       if (duration) duration.textContent = formatTime(audio.duration);
