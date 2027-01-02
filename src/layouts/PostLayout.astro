@@ -16,7 +16,7 @@ interface Props {
 }
 
 const { post, headings, minutes, prev, next } = Astro.props;
-const { title, description, date, updated, tags } = post.data;
+const { title, description, date, updated, tags, image } = post.data;
 ---
 
 <BaseLayout title={title} description={description}>
@@ -29,7 +29,9 @@ const { title, description, date, updated, tags } = post.data;
     </p>
 
     <h1 class="post__title">{title}</h1>
+    {image && <img class="post__cover" src={image} alt={title} fetchpriority="high" />}
     {description && <p class="post__desc">{description}</p>}
+
 
     <div class="post__meta">
       <span>发布于 <b>{fmtDate(date)}</b></span>
@@ -107,3 +109,16 @@ const { title, description, date, updated, tags } = post.data;
   });
 </script>
 
+
+<style>
+  .post__cover {
+    display: block;
+    width: 100%;
+    max-height: 28rem;
+    object-fit: cover;
+    border-radius: 1rem;
+    margin: 1.5rem 0 0;
+    -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+  }
+</style>
