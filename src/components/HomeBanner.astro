@@ -1,4 +1,5 @@
 ---
+const { stats } = Astro.props;
 const images = [
   'https://mizuki.mysqil.com/_astro/1.Dx4M_8s7_1mwqTu.webp',
   'https://mizuki.mysqil.com/_astro/2.D4iQai6k_Z1YLOLD.webp',
@@ -7,7 +8,7 @@ const images = [
 ];
 ---
 
-<section class="mizuki-banner" aria-label="llp’s blog 首页横幅">
+<section class="mizuki-banner" aria-label="首页横幅">
   <div class="mizuki-banner__slides">
     {images.map((src, index) => (
       <div class:list={['mizuki-banner__slide', { 'is-active': index === 0 }]} aria-hidden={index !== 0}>
@@ -16,8 +17,12 @@ const images = [
     ))}
   </div>
 
-  <div class="mizuki-banner__text" aria-label="llp’s blog">
-    <h1>llp’s blog</h1>
+  <div class="mizuki-banner__text">
+    <div class="mizuki-banner__content">
+      <p class="mizuki-banner__meta">{stats}</p>
+      <h1>写写写</h1>
+      <p class="mizuki-banner__tagline">慢慢写，<em>慢慢读。</em></p>
+    </div>
   </div>
 
   <div class="mizuki-banner__waves" id="mizuki-banner-waves" aria-hidden="true">
