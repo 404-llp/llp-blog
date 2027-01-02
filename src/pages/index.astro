@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostEntry from '../components/PostEntry.astro';
+import HomeBanner from '../components/HomeBanner.astro';
 import { SITE } from '../config';
 import { excerpt, fmtDate } from '../utils/format';
 
@@ -37,23 +38,7 @@ const words = all.reduce((sum, p) => sum + (p.body?.replace(/\s/g, '').length ??
     </div>
   </header>
 
-  <section class="home-gallery" aria-label="Mizuki 插画展示">
-    <div class="home-gallery__grid">
-      <a class="home-gallery__item" href="https://mizuki.mysqil.com/_astro/1.Dx4M_8s7_1mwqTu.webp" target="_blank" rel="noopener noreferrer">
-        <img src="https://mizuki.mysqil.com/_astro/1.Dx4M_8s7_1mwqTu.webp" alt="Mizuki 插画 1" fetchpriority="high" />
-      </a>
-      <a class="home-gallery__item" href="https://mizuki.mysqil.com/_astro/2.D4iQai6k_Z1YLOLD.webp" target="_blank" rel="noopener noreferrer">
-        <img src="https://mizuki.mysqil.com/_astro/2.D4iQai6k_Z1YLOLD.webp" alt="Mizuki 插画 2" loading="lazy" />
-      </a>
-      <a class="home-gallery__item" href="https://mizuki.mysqil.com/_astro/3.CDMGxzMp_1dtFLj.webp" target="_blank" rel="noopener noreferrer">
-        <img src="https://mizuki.mysqil.com/_astro/3.CDMGxzMp_1dtFLj.webp" alt="Mizuki 插画 3" loading="lazy" />
-      </a>
-      <a class="home-gallery__item" href="https://mizuki.mysqil.com/_astro/4.CiXs-4CC_Z2Se7C.webp" target="_blank" rel="noopener noreferrer">
-        <img src="https://mizuki.mysqil.com/_astro/4.CiXs-4CC_Z2Se7C.webp" alt="Mizuki 插画 4" loading="lazy" />
-      </a>
-    </div>
-    <p class="home-gallery__credit">Illustrations from <a href="https://mizuki.mysqil.com/" target="_blank" rel="noopener noreferrer">Mizuki</a></p>
-  </section>
+  <HomeBanner />
 
   <hr class="masthead__rule" />
 
