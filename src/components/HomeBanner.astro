@@ -1,0 +1,77 @@
+---
+const { stats } = Astro.props;
+const [statsSummary, statsUpdated] = stats.split(' · 更新于 ');
+const desktopImages = [1, 2, 3, 4].map((n) => `https://mizuki.mysqil.com/assets/desktop-banner/${n}.webp`);
+const mobileImages = [1, 2, 3, 4].map((n) => `https://mizuki.mysqil.com/assets/mobile-banner/${n}.webp`);
+---
+
+<section class="mizuki-banner" aria-label="首页横幅">
+  <div class="mizuki-banner__slides">
+    {desktopImages.map((src, index) => (
+      <div class:list={['mizuki-banner__slide', { 'is-active': index === 0 }]} aria-hidden={index !== 0}>
+        <picture>
+          <source media="(max-width: 767px)" srcset={mobileImages[index]} />
+          <img src={src} alt={`Mizuki 首页横幅 ${index + 1}`} loading={index === 0 ? 'eager' : 'lazy'} />
+        </picture>
+      </div>
+    ))}
+  </div>
+
+  <div class="mizuki-banner__text">
+    <div class="mizuki-banner__content">
+      <p class="mizuki-banner__meta"><span>{statsSummary} ·</span><span>更新于 {statsUpdated}</span></p>
+      <p class="mizuki-banner__tagline"><span>慢慢写，</span><em>慢慢读。</em></p>
+      <h1>写写写</h1>
+    </div>
+  </div>
+
+  <div class="mizuki-banner__waves" id="mizuki-banner-waves" aria-hidden="true">
+    <svg viewBox="0 20 150 32" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <path id="mizuki-gentle-wave" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v48h-352z" />
+      </defs>
+      <g class="mizuki-banner__parallax">
+        <use href="#mizuki-gentle-wave" x="48" y="0" class="wave-1" />
+        <use href="#mizuki-gentle-wave" x="48" y="3" class="wave-2" />
+        <use href="#mizuki-gentle-wave" x="48" y="5" class="wave-3" />
+        <use href="#mizuki-gentle-wave" x="48" y="7" class="wave-4" />
+      </g>
+    </svg>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const banner = document.querySelector('.mizuki-banner');
+    if (!banner || banner.dataset.initialized === 'true') return;
+    banner.dataset.initialized = 'true';
+    const slides = Array.from(banner.querySelectorAll('.mizuki-banner__slide'));
+    if (slides.length < 2) return;
+    let current = 0;
+    let timer;
+    let startX = 0;
+    const show = (next) => {
+      slides[current].classList.remove('is-active');
+      slides[current].setAttribute('aria-hidden', 'true');
+      current = (next + slides.length) % slides.length;
+      slides[current].classList.add('is-active');
+      slides[current].setAttribute('aria-hidden', 'false');
+    };
+    const stop = () => { if (timer) window.clearInterval(timer); timer = undefined; };
+    const start = () => {
+      stop();
+      if (!document.hidden && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        timer = window.setInterval(() => show(current + 1), 6000);
+      }
+    };
+    banner.addEventListener('touchstart', (event) => { startX = event.touches[0].clientX; stop(); }, { passive: true });
+    banner.addEventListener('touchend', (event) => {
+      const delta = startX - event.changedTouches[0].clientX;
+      if (Math.abs(delta) > 45) show(current + (delta > 0 ? 1 : -1));
+      startX = 0;
+      start();
+    }, { passive: true });
+    document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+    start();
+  })();
+</script>

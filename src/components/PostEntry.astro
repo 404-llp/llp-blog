@@ -42,4 +42,19 @@ const { title, date, tags, image } = post.data;
     margin: 0;
     align-self: center;
   }
+
+
+  @media (max-width: 860px) {
+    .entry__cover {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      width: 100%;
+      max-width: 100%;
+      max-height: none;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      margin: 0 0 0.45rem;
+      align-self: stretch;
+    }
+  }
 </style>
