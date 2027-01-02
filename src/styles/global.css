@@ -1450,3 +1450,29 @@ body {
     font-size: clamp(2.75rem, 11vw, 5rem);
   }
 }
+
+
+/* Desktop banner fixes: keep the sidebar visible, show the full artwork,
+   and leave the mobile layout untouched. */
+@media (min-width: 861px) {
+  .rail {
+    z-index: 5;
+  }
+
+  .rail__mark {
+    position: relative;
+    z-index: 6;
+    text-shadow: 0 1px 5px var(--paper), 0 0 12px var(--paper);
+  }
+
+  .rail__mark span {
+    text-shadow: 0 1px 5px var(--paper), 0 0 12px var(--paper);
+  }
+
+  .mizuki-banner__slide img,
+  .mizuki-banner__slide.is-active img {
+    object-fit: contain;
+    transform: none;
+    animation: none;
+  }
+}
