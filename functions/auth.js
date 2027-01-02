@@ -90,9 +90,14 @@ async function finishAuthorization(request, url, env) {
     );
   }
 
-  if (!env.GITHUB_CLIENT_ID || !env.GITHUB_CLIENT_SECRET) {
+  const missingConfiguration = [];
+  if (!env.GITHUB_CLIENT_ID) missingConfiguration.push("GITHUB_CLIENT_ID");
+  if (!env.GITHUB_CLIENT_SECRET) missingConfiguration.push("GITHUB_CLIENT_SECRET");
+
+  if (missingConfiguration.length > 0) {
     return textResponse(
-      "GitHub OAuth is not configured. Check the Pages environment variables and secrets.",
+      "GitHub OAuth is not configured. Missing: " + missingConfiguration.join(", ") +
+        ". Check the Pages Preview environment variables and secrets.",
       503,
       { "set-cookie": clearCookie }
     );
