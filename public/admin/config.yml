@@ -1,25 +1,52 @@
 backend:
   name: github
   repo: 404-llp/llp-blog
-  branch: main
-  base_url: https://llp-blog.cc.cd
+  branch: feat/mobile-decap-cms
+  base_url: https://feat-mobile-decap-cms.llp-blog.pages.dev
   auth_endpoint: /auth
 
-media_folder: public/images/uploads
-public_folder: /images/uploads
-
 site_url: https://llp-blog.cc.cd
-show_preview_links: false
+display_url: https://llp-blog.cc.cd
+logo_url: https://llp-blog.cc.cd/favicon.svg
+
+media_folder: public/uploads
+public_folder: /uploads
+publish_mode: simple
+locale: zh_Hans
+show_preview_links: true
 
 collections:
   - name: blog
     label: 博客文章
+    label_singular: 文章
     folder: src/content/blog
     create: true
+    delete: true
+    extension: md
+    format: frontmatter
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    sortable_fields: [date, title]
+    summary: "{{title}} · {{date}}"
     fields:
       - { label: 标题, name: title, widget: string }
-      - { label: 发布日期, name: date, widget: datetime }
-      - { label: 标签, name: tags, widget: list, default: ["随笔"] }
-      - { label: 草稿, name: draft, widget: boolean, default: false }
-      - { label: 正文, name: body, widget: markdown }
+      - { label: 摘要, name: description, widget: text, required: false }
+      - label: 发布日期
+        name: date
+        widget: datetime
+        format: YYYY-MM-DD
+        date_format: YYYY-MM-DD
+        time_format: false
+      - label: 更新日期
+        name: updated
+        widget: datetime
+        format: YYYY-MM-DD
+        date_format: YYYY-MM-DD
+        time_format: false
+        required: false
+      - { label: 标签, name: tags, widget: list, required: false }
+      - { label: 草稿, name: draft, widget: boolean, default: true, required: false }
+      - label: 正文
+        name: body
+        widget: markdown
+        buttons: [bold, italic, code, link, heading-two, heading-three, quote, bulleted-list, numbered-list]
+        editor_components: [image, code-block]
