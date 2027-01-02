@@ -1,27 +1,2 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>博客管理 · 拾光集</title><link rel="icon" href="/favicon.svg"></head><body><main style="padding:24px;font-family:system-ui">正在加载博客编辑器…</main><script>
-// Temporary diagnostic overlay. It reports message stages only and never displays credentials.
-(() => {
-  const panel = document.createElement("div");
-  panel.id = "oauth-diagnostic";
-  panel.textContent = "登录诊断：等待 GitHub 登录消息…";
-  Object.assign(panel.style, {
-    position: "fixed", zIndex: "2147483647", top: "8px", left: "8px",
-    right: "8px", padding: "10px 12px", background: "#fff4cc",
-    color: "#332600", border: "1px solid #d6a700", borderRadius: "8px",
-    font: "14px/1.4 system-ui", boxShadow: "0 2px 8px #0002",
-    pointerEvents: "none"
-  });
-  document.addEventListener("DOMContentLoaded", () => document.body.appendChild(panel));
-  window.addEventListener("message", event => {
-    if (typeof event.data !== "string") return;
-    if (event.data === "authorizing:github") {
-      panel.textContent = "登录诊断：已收到编辑器握手消息。";
-    } else if (event.data.startsWith("authorization:github:success:")) {
-      panel.textContent = "登录诊断：已收到 GitHub 登录结果；正在由编辑器处理。";
-    } else if (event.data.startsWith("authorization:github:error:")) {
-      panel.textContent = "登录诊断：收到 GitHub 授权错误消息。";
-    }
-  }, true);
-})();
-</script><script src="https://cdn.jsdelivr.net/npm/decap-cms@3.8.3/dist/decap-cms.js"></script></body></html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>博客管理 · 拾光集</title><link rel="icon" href="/favicon.svg"></head><body><main style="padding:24px;font-family:system-ui">正在加载博客编辑器…</main><script src="https://cdn.jsdelivr.net/npm/decap-cms@3.8.3/dist/decap-cms.js"></script></body></html>
