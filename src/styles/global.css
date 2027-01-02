@@ -1407,6 +1407,11 @@ body {
 @media(prefers-reduced-motion:reduce){.mizuki-banner__slide,.mizuki-banner__slide img,.mizuki-banner__parallax use{animation:none!important;transition:none!important}}
 
 
+/* 首页 Banner 贴齐页面顶部；仅影响包含 Banner 的首页主内容区 */
+.main:has(> .mizuki-banner) {
+  padding-top: 0;
+}
+
 /* Full-bleed Mizuki-style home banner and centered title */
 .mizuki-banner {
   width: 100vw;
