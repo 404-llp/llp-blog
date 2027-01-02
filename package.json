@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "node scripts/prepare-admin-config.mjs && astro build",
     "preview": "astro preview",
     "astro": "astro",
     "new": "node scripts/new-post.mjs",
