@@ -1499,6 +1499,10 @@ body {
     font-size: clamp(.62rem, 2.2vw, .82rem);
   }
 
+  .mizuki-banner__meta span {
+    display: block;
+  }
+
   .mizuki-banner__tagline {
     font-size: clamp(3rem, 11vw, 6.5rem);
   }
