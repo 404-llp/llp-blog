@@ -97,7 +97,7 @@ async function finishAuthorization(request, url, env) {
   if (missingConfiguration.length > 0) {
     return textResponse(
       "GitHub OAuth is not configured. Missing: " + missingConfiguration.join(", ") +
-        ". Check the Pages Preview environment variables and secrets.",
+        ". Check the Pages environment variables and secrets for this deployment.",
       503,
       { "set-cookie": clearCookie }
     );
