@@ -1746,3 +1746,11 @@ body {
   .music-player--compact .music-player__controls { margin: 0; }
   .music-player--compact .music-player__play { width: 1.9rem; height: 1.9rem; }
 }
+
+/* Keep the mobile player above the home banner instead of letting
+   the banner's original negative top margin overlap it. */
+@media (max-width: 860px) {
+  .mizuki-banner {
+    margin-top: 0 !important;
+  }
+}
