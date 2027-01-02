@@ -29,7 +29,6 @@ const { title, description, date, updated, tags, image } = post.data;
     </p>
 
     <h1 class="post__title">{title}</h1>
-    {image && <img class="post__cover" src={image} alt={title} fetchpriority="high" />}
     {description && <p class="post__desc">{description}</p>}
 
 
@@ -43,6 +42,19 @@ const { title, description, date, updated, tags, image } = post.data;
         </span>
       )}
     </div>
+
+    {image && (
+      <div class="post__cover-wrap">
+        <img
+          class="post__cover"
+          src={image}
+          alt={title}
+          loading="eager"
+          decoding="async"
+          fetchpriority="high"
+        />
+      </div>
+    )}
 
     <div class="post__layout">
       <div class="prose"><slot /></div>
@@ -111,14 +123,17 @@ const { title, description, date, updated, tags, image } = post.data;
 
 
 <style>
+  .post__cover-wrap {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    margin: 1rem 0 2rem;
+  }
+
   .post__cover {
     display: block;
     width: 100%;
-    max-height: 28rem;
+    height: auto;
     object-fit: cover;
-    border-radius: 1rem;
-    margin: 1.5rem 0 0;
-    -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
   }
 </style>
