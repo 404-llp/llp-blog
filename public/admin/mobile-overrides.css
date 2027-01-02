@@ -316,7 +316,34 @@
     overflow: visible !important;
   }
 
+  /* Keep the preview/scroll toggle buttons visible in one horizontal row. */
   #nc-root [class*="ViewControls"] {
+    position: relative !important;
+    top: auto !important;
+    right: auto !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 8px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    padding: 8px 12px !important;
+    margin: 0 !important;
+    overflow: visible !important;
     z-index: 20 !important;
+  }
+
+  #nc-root [class*="ViewControls"] > button {
+    display: inline-flex !important;
+    flex: 0 0 40px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 40px !important;
+    min-width: 40px !important;
+    height: 40px !important;
+    margin: 0 !important;
   }
 }
