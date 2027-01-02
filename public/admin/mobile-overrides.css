@@ -250,4 +250,73 @@
     max-width: 100% !important;
     min-width: 0 !important;
   }
+
+  /* On phones, stack the entry fields and live preview vertically.
+     Keep the editor first and place the preview below it instead of
+     squeezing both panes into the desktop side-by-side split. */
+  #nc-root [class*="EditorContainer"] {
+    position: relative !important;
+    height: auto !important;
+    min-height: calc(100vh - 124px) !important;
+    overflow: visible !important;
+  }
+
+  #nc-root [class*="EditorContainer"] > [class*="Editor"] {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  #nc-root .SplitPane.vertical {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  #nc-root .SplitPane.vertical > .Pane {
+    position: relative !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+  }
+
+  #nc-root .SplitPane.vertical > .Pane1 {
+    flex: 0 0 auto !important;
+    order: 1 !important;
+  }
+
+  #nc-root .SplitPane.vertical > .Pane2 {
+    flex: 0 0 auto !important;
+    order: 2 !important;
+    min-height: 320px !important;
+    margin-top: 16px !important;
+    border-top: 1px solid rgba(127, 127, 127, 0.3);
+    padding-top: 16px !important;
+  }
+
+  #nc-root [class*="ControlPaneContainer"] {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  #nc-root [class*="PreviewPaneContainer"] {
+    height: auto !important;
+    min-height: 320px !important;
+    overflow: visible !important;
+  }
+
+  #nc-root [class*="ViewControls"] {
+    z-index: 20 !important;
+  }
 }
