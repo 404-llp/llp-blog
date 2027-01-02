@@ -10,7 +10,11 @@ pages_build_output_dir = "dist"
 binding = "VIEWS"
 id = "aa2c7368fdab4cf2a174bcd6499db395"
 
-# GitHub OAuth Client ID，仅用于 Pages Preview 环境；不要放入 Client Secret。
+# GitHub OAuth Client ID，仅公开的 Client ID；Client Secret 继续在 Cloudflare 中以加密变量保存。
+[vars]
+GITHUB_CLIENT_ID = "Ov23liEdFnSi9kFTY3rI"
+
+# Preview 环境单独配置，保持原有行为。
 [env.preview.vars]
 GITHUB_CLIENT_ID = "Ov23liEdFnSi9kFTY3rI"
 
