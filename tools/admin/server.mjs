@@ -44,7 +44,7 @@ function httpError(status, message) {
 
 /* ---------- 文章读写 ---------- */
 const FM_RE = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/;
-const META_KEYS = new Set(['title', 'description', 'date', 'updated', 'tags', 'draft']);
+const META_KEYS = new Set(['title', 'description', 'image', 'date', 'updated', 'tags', 'draft']);
 
 const today = () => new Date().toISOString().slice(0, 10);
 const stripQuotes = (s) => s.replace(/^["']|["']$/g, '');
@@ -67,7 +67,7 @@ function parseTags(raw) {
 
 export function parsePost(text) {
   const hit = text.match(FM_RE);
-  const meta = { title: '', description: '', date: today(), tags: [], draft: false, updated: '' };
+  const meta = { title: '', description: '', image: '', date: today(), tags: [], draft: false, updated: '' };
   if (hit) {
     for (const line of hit[1].split(/\r?\n/)) {
       const idx = line.indexOf(':');
@@ -89,6 +89,7 @@ function serialize(meta, body) {
     `title: ${yamlStr(meta.title || '无标题')}`,
     `description: ${yamlStr(meta.description || '')}`,
     `date: ${meta.date || today()}`,
+    ...(meta.image ? [`image: ${yamlStr(meta.image)}`] : []),
   ];
   if (meta.updated) lines.push(`updated: ${meta.updated}`);
   lines.push(`tags: [${(meta.tags || []).map(yamlStr).join(', ')}]`);
