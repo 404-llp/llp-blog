@@ -21,6 +21,9 @@
     max-width: 100%;
   }
 
+  /* Main header and page containers */
+  #nc-root [class*="AppHeaderContent"],
+  #nc-root [class*="AppMainContainer"],
   #nc-root [class*="CollectionContainer"],
   #nc-root [class*="CollectionMain"],
   #nc-root [class*="ControlPaneContainer"],
@@ -28,31 +31,90 @@
   #nc-root [class*="EditorContainer"],
   #nc-root [class*="EntryEditor"],
   #nc-root [class*="Main"] {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  #nc-root [class*="AppHeaderContent"] {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  #nc-root [class*="AppHeaderButton"],
+  #nc-root [class*="AppHeaderQuickNewButton"],
+  #nc-root [class*="CollectionTopNewButton"] {
     min-width: 0;
     max-width: 100%;
+    padding-left: 8px;
+    padding-right: 8px;
+    white-space: normal;
   }
 
   #nc-root [class*="SidebarContainer"] {
-    position: static;
-    width: 100%;
+    position: static !important;
+    width: 100% !important;
     max-width: 100%;
   }
 
   #nc-root [class*="CollectionMain"] {
-    margin-left: 0;
-    padding-left: 0;
+    padding-left: 0 !important;
+    margin-top: 12px;
+  }
+
+  /* Keep long toolbars usable: scroll inside the toolbar, not the whole page. */
+  #nc-root [class*="ToolbarContainer"],
+  #nc-root [class*="EditorContainer"],
+  #nc-root [class*="LibraryTop"] {
+    min-width: 0 !important;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #nc-root [class*="EditorControlBar"] {
+    display: flex;
+    flex-wrap: wrap;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  #nc-root [class*="ToolbarSubSectionFirst"] {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+
+  #nc-root [class*="PublishedToolbarButton"] {
+    padding-left: 8px;
+    padding-right: 8px;
+    white-space: nowrap;
+  }
+
+  #nc-root [class*="PublishedToolbarButton"]::after {
+    display: none;
+  }
+
+  #nc-root [class*="SearchInput"] {
+    margin-top: 5px;
+    max-width: 100%;
+  }
+
+  #nc-root [class*="ViewControls"] {
+    position: static;
+    max-width: 100%;
   }
 
   #nc-root [class*="ControlPaneContainer"],
   #nc-root [class*="PreviewPaneContainer"] {
-    width: 100%;
-    max-width: 100%;
-  }
-
-  #nc-root [class*="ToolbarContainer"],
-  #nc-root [class*="EditorControlBar"] {
-    max-width: 100%;
-    flex-wrap: wrap;
+    width: 100% !important;
+    max-width: 100vw !important;
+    min-width: 0 !important;
   }
 
   #nc-root input,
@@ -69,9 +131,17 @@
   }
 
   #nc-root [class*="StyledModal"],
-  #nc-root [class*="Modal"] {
+  #nc-root [class*="Modal"],
+  #nc-root [class*="DropdownList"] {
     width: calc(100vw - 24px);
     max-width: calc(100vw - 24px);
     min-width: 0;
+  }
+
+  #nc-root [class*="DropdownList"] {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    margin: auto;
   }
 }
