@@ -1,5 +1,6 @@
 ---
 const { stats } = Astro.props;
+const [statsSummary, statsUpdated] = stats.split(' · 更新于 ');
 const desktopImages = [1, 2, 3, 4].map((n) => `https://mizuki.mysqil.com/assets/desktop-banner/${n}.webp`);
 const mobileImages = [1, 2, 3, 4].map((n) => `https://mizuki.mysqil.com/assets/mobile-banner/${n}.webp`);
 ---
@@ -18,7 +19,7 @@ const mobileImages = [1, 2, 3, 4].map((n) => `https://mizuki.mysqil.com/assets/m
 
   <div class="mizuki-banner__text">
     <div class="mizuki-banner__content">
-      <p class="mizuki-banner__meta">{stats}</p>
+      <p class="mizuki-banner__meta"><span>{statsSummary} ·</span><span>更新于 {statsUpdated}</span></p>
       <p class="mizuki-banner__tagline"><span>慢慢写，</span><em>慢慢读</em></p>
       <h1>写写写</h1>
     </div>
