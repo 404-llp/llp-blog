@@ -9,3 +9,7 @@ pages_build_output_dir = "dist"
 [[kv_namespaces]]
 binding = "VIEWS"
 id = "aa2c7368fdab4cf2a174bcd6499db395"
+
+# GitHub OAuth Client ID，仅用于 Pages Preview 环境；不要放入 Client Secret。
+[env.preview.vars]
+GITHUB_CLIENT_ID = "Ov23liEdFnSi9kFTY3rI"
