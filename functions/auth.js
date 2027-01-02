@@ -159,21 +159,37 @@ const payload = ${payload};
 if (!window.opener) {
   document.body.textContent = "登录窗口已失去连接，请关闭后重试。";
 } else {
-  const receive = event => {
-    if (event.origin !== targetOrigin || event.source !== window.opener) return;
+  let completed = false;
+
+  const sendAuthorization = origin => {
+    if (completed) return;
+    completed = true;
     window.removeEventListener("message", receive);
     window.opener.postMessage(
       "authorization:github:success:" + payload,
-      targetOrigin
+      origin
     );
-    window.close();
+    setTimeout(() => window.close(), 300);
+  };
+
+  const receive = event => {
+    if (event.source !== window.opener ||
+        event.origin !== targetOrigin ||
+        event.data !== "authorizing:github") return;
+    sendAuthorization(event.origin);
   };
 
   window.addEventListener("message", receive);
   window.opener.postMessage("authorizing:github", targetOrigin);
 
+  // Some CMS/browser combinations miss the handshake reply.
+  // Retry once against the already-known callback origin.
+  setTimeout(() => sendAuthorization(targetOrigin), 1500);
+
   setTimeout(() => {
-    document.body.textContent = "仍在等待编辑器响应。请关闭此窗口并重试。";
+    if (!completed) {
+      document.body.textContent = "登录结果未能返回编辑器，请关闭窗口并重试。";
+    }
   }, 10000);
 }
 </script>
