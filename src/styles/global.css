@@ -1429,11 +1429,10 @@ body {
 .mizuki-banner__content {
   width: min(90%, 70rem);
   padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1.5rem, 4vw, 3rem);
-  border-radius: 1rem;
-  background: rgba(0, 0, 0, .48);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, .28);
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1456,19 +1455,19 @@ body {
   margin: 0;
   color: #fff;
   font-family: var(--font-display);
-  font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+  font-size: clamp(3rem, 11vw, 6.5rem);
   font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: 0.015em;
+  line-height: 0.96;
+  letter-spacing: -0.01em;
 }
 
 .mizuki-banner__tagline {
   margin: 0;
   color: #fff;
   font-family: var(--font-display);
-  font-size: clamp(2.5rem, 6vw, 5rem);
-  line-height: 1.2;
-  letter-spacing: .04em;
+  font-size: clamp(3rem, 11vw, 6.5rem);
+  line-height: 0.96;
+  letter-spacing: -0.01em;
 }
 
 .mizuki-banner__tagline em {
@@ -1487,7 +1486,7 @@ body {
   }
 
   .mizuki-banner__text h1 {
-    font-size: clamp(2rem, 7vw, 3.2rem);
+    font-size: clamp(3rem, 11vw, 6.5rem);
   }
 
   .mizuki-banner__meta {
@@ -1496,7 +1495,7 @@ body {
   }
 
   .mizuki-banner__tagline {
-    font-size: clamp(1.8rem, 6vw, 2.6rem);
+    font-size: clamp(3rem, 11vw, 6.5rem);
   }
 }
 
