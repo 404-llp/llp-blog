@@ -17,22 +17,9 @@ const words = all.reduce((sum, p) => sum + (p.body?.replace(/\s/g, '').length ??
 ---
 
 <BaseLayout>
-  <HomeBanner />
+  <HomeBanner stats={`${SITE.author} 的个人博客 · 共 ${all.length} 篇 · ${words.toLocaleString('en-US')} 字 · 更新于 ${latest[0] ? fmtDate(latest[0].data.date) : '—'}`} />
 
   <header class="masthead">
-    <span class="marker-bar" aria-hidden="true"></span>
-    <div class="masthead__meta">
-      <span>{SITE.author} 的个人博客</span>
-      <span>共 {all.length} 篇 · {words.toLocaleString('en-US')} 字</span>
-      <span>更新于 {latest[0] ? fmtDate(latest[0].data.date) : '—'}</span>
-    </div>
-
-    <h1 class="masthead__title">
-      {line1}<br />{line2 && <em>{line2}</em>}
-    </h1>
-
-    <p class="masthead__lead">{SITE.tagline}</p>
-
     <div class="btn-row">
       <a class="btn" href="/archive">浏览全部文章</a>
       <a class="btn btn--ghost" href="/about">关于我</a>
