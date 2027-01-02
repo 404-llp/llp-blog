@@ -32,13 +32,14 @@ const { title, date, tags, image } = post.data;
 <style>
   .entry__cover {
     display: block;
-    grid-column: 2 / -1;
-    grid-row: 2;
+    grid-column: 3;
+    grid-row: 2 / span 3;
     width: 100%;
-    max-height: 16rem;
-    aspect-ratio: 16 / 9;
+    max-height: 9rem;
+    aspect-ratio: 4 / 3;
     object-fit: cover;
     border-radius: .75rem;
-    margin: .75rem 0 1rem;
+    margin: 0;
+    align-self: center;
   }
 </style>
