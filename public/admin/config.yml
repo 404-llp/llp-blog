@@ -1,7 +1,7 @@
 backend:
   name: github
   repo: 404-llp/llp-blog
-  branch: main
+  branch: feat/mobile-decap-cms
   base_url: https://feat-mobile-decap-cms.llp-blog.pages.dev
   auth_endpoint: /auth
 
