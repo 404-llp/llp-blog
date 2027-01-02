@@ -1754,3 +1754,27 @@ body {
     margin-top: 0 !important;
   }
 }
+
+
+/* Floating music player: detached from the navigation rail on every screen. */
+.music-player-float {
+  position: fixed;
+  z-index: 60;
+  right: max(1.25rem, env(safe-area-inset-right, 0px));
+  bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
+  width: min(18rem, calc(100vw - 2rem));
+  max-height: min(70vh, 38rem);
+}
+.music-player-float > .music-player {
+  max-height: inherit;
+  overflow-y: auto;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, .18);
+  border-color: color-mix(in srgb, var(--rule) 78%, var(--ink));
+}
+@media (max-width: 860px) {
+  .music-player-float {
+    right: max(.75rem, env(safe-area-inset-right, 0px));
+    bottom: max(.75rem, env(safe-area-inset-bottom, 0px));
+    width: min(17rem, calc(100vw - 1.5rem));
+  }
+}
