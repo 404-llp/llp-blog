@@ -48,4 +48,4 @@ collections:
       - label: 正文
         name: body
         widget: markdown
-        buttons: [bold, italic, code, link, image, heading-two, heading-three, quote, bulleted-list, numbered-list]
+        buttons: [bold, italic, code, link, heading-two, heading-three, quote, bulleted-list, numbered-list]
