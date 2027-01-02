@@ -1576,8 +1576,13 @@ body {
     grid-row: 3;
   }
 
-  .entry__desc,
+  .entry__desc {
+    grid-column: 1 / -1;
+    grid-row: 4;
+  }
+
   .entry__tags {
     grid-column: 1 / -1;
+    grid-row: 5;
   }
 }
