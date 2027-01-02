@@ -161,36 +161,34 @@ if (!window.opener) {
 } else {
   let completed = false;
 
-  const sendAuthorization = origin => {
-    if (completed) return;
-    completed = true;
-    window.removeEventListener("message", receive);
-    window.opener.postMessage(
-      "authorization:github:success:" + payload,
-      origin
-    );
-    setTimeout(() => window.close(), 300);
-  };
-
   const receive = event => {
     if (event.source !== window.opener ||
         event.origin !== targetOrigin ||
-        event.data !== "authorizing:github") return;
-    sendAuthorization(event.origin);
+        event.data !== "authorizing:github" ||
+        completed) return;
+
+    completed = true;
+    window.removeEventListener("message", receive);
+    document.body.textContent = "编辑器已确认连接，正在返回 GitHub 登录结果…";
+    window.opener.postMessage(
+      "authorization:github:success:" + payload,
+      event.origin
+    );
+    setTimeout(() => window.close(), 500);
   };
 
   window.addEventListener("message", receive);
-  window.opener.postMessage("authorizing:github", targetOrigin);
 
-  // Some CMS/browser combinations miss the handshake reply.
-  // Retry once against the already-known callback origin.
-  setTimeout(() => sendAuthorization(targetOrigin), 1500);
+  // The initial handshake contains no credentials. Let the CMS validate
+  // this window's origin and echo the handshake to the popup.
+  window.opener.postMessage("authorizing:github", "*");
 
   setTimeout(() => {
     if (!completed) {
-      document.body.textContent = "登录结果未能返回编辑器，请关闭窗口并重试。";
+      document.body.textContent =
+        "GitHub 已授权，但编辑器没有确认连接。请保持此窗口打开，并把这段提示告诉技术支持。";
     }
-  }, 10000);
+  }, 5000);
 }
 </script>
 </body>
