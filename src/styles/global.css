@@ -1386,8 +1386,10 @@ body {
 /* Mizuki banner and original animated water waves */
 .mizuki-banner{position:relative;isolation:isolate;width:100%;height:clamp(22rem,48vw,36rem);margin:0 0 clamp(2rem,5vw,3.5rem);overflow:hidden;background:#18211c}
 .mizuki-banner__slides,.mizuki-banner__slide{position:absolute;inset:0}
+.mizuki-banner__slides::after{content:"";position:absolute;inset:0;z-index:2;background:rgba(0,0,0,.22);pointer-events:none}
 .mizuki-banner__slide{opacity:0;transition:opacity 1.2s ease-in-out;overflow:hidden}
 .mizuki-banner__slide.is-active{opacity:1;z-index:1}
+.mizuki-banner__slide picture{display:block;width:100%;height:100%}
 .mizuki-banner__slide img{width:100%;height:100%;object-fit:cover;object-position:center center;transform:scale(1.03)}
 .mizuki-banner__slide.is-active img{animation:mizuki-banner-kenburns 7.2s ease-out both}
 @keyframes mizuki-banner-kenburns{from{transform:scale(1.03)}to{transform:scale(1.13)}}
@@ -1426,6 +1428,12 @@ body {
 
 .mizuki-banner__content {
   width: min(90%, 70rem);
+  padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1.5rem, 4vw, 3rem);
+  border-radius: 1rem;
+  background: rgba(0, 0, 0, .48);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, .28);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
   display: flex;
   flex-direction: column;
   align-items: center;
